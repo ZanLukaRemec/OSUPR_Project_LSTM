@@ -1,0 +1,15 @@
+# Local context
+/OSUPR_project_description.pdf
+/PROJECT_PLAN.md
+
+# Python
+/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Editors and operating systems
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
