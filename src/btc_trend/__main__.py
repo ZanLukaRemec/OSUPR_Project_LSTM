@@ -1,6 +1,9 @@
 """Command-line interface for the project."""
 
 import argparse
+import tomllib
+
+from btc_trend.data import download_data, prepare_data
 
 
 def main() -> None:
@@ -8,7 +11,23 @@ def main() -> None:
         prog="btc_trend",
         description="Classify the next-day Bitcoin trend with an LSTM.",
     )
-    parser.parse_args()
+    commands = parser.add_subparsers(dest="command", required=True)
+    download_parser = commands.add_parser("download", help="Download BTC-USD data.")
+    download_parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Download again even if the local CSV exists.",
+    )
+    commands.add_parser("prepare", help="Prepare scaled time-series windows.")
+    args = parser.parse_args()
+
+    with open("config.toml", "rb") as file:
+        config = tomllib.load(file)
+
+    if args.command == "download":
+        download_data(config, args.force)
+    else:
+        prepare_data(config)
 
 
 if __name__ == "__main__":

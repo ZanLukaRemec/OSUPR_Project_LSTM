@@ -8,6 +8,9 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 
+# Downloaded and prepared data
+/data/
+
 # Editors and operating systems
 /.idea/
 /.vscode/

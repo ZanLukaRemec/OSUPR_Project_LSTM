@@ -20,8 +20,13 @@ python -m pip install --upgrade pip
 python -m pip install -e .
 ```
 
-## Current command
+## Data commands
 
 ```powershell
-python -m btc_trend --help
+python -m btc_trend download
+python -m btc_trend prepare
 ```
+
+`download` saves the frozen BTC-USD daily dataset locally. `prepare` creates
+the chronological train, validation, and test windows. Generated data is not
+tracked by Git.
