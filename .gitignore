@@ -11,6 +11,9 @@ __pycache__/
 # Downloaded and prepared data
 /data/
 
+# Trained model and history
+/artifacts/
+
 # Editors and operating systems
 /.idea/
 /.vscode/

@@ -12,6 +12,7 @@ dependencies = [
     "numpy>=2,<3",
     "pandas>=3,<4",
     "scikit-learn>=1.9,<2",
+    "tensorflow==2.21.0",
     "yfinance==1.5.1",
 ]
 

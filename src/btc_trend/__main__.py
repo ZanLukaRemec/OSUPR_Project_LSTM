@@ -19,6 +19,7 @@ def main() -> None:
         help="Download again even if the local CSV exists.",
     )
     commands.add_parser("prepare", help="Prepare scaled time-series windows.")
+    commands.add_parser("train", help="Train the LSTM model.")
     args = parser.parse_args()
 
     with open("config.toml", "rb") as file:
@@ -26,8 +27,12 @@ def main() -> None:
 
     if args.command == "download":
         download_data(config, args.force)
-    else:
+    elif args.command == "prepare":
         prepare_data(config)
+    else:
+        from btc_trend.model import train_model
+
+        train_model(config)
 
 
 if __name__ == "__main__":

@@ -25,8 +25,10 @@ python -m pip install -e .
 ```powershell
 python -m btc_trend download
 python -m btc_trend prepare
+python -m btc_trend train
 ```
 
 `download` saves the frozen BTC-USD daily dataset locally. `prepare` creates
-the chronological train, validation, and test windows. Generated data is not
+the chronological train, validation, and test windows. `train` fits the LSTM
+and saves the model and training history. Generated data and artifacts are not
 tracked by Git.
