@@ -3,7 +3,7 @@
 This educational project uses an LSTM network to classify whether the next
 daily BTC-USD return will be greater than 0.1%.
 
-The project uses daily OHLCV percentage changes, a 60-day lookback window, and
+The project uses daily OHLCV percentage changes, a 30-day lookback window, and
 a chronological train/validation/test split. It compares the LSTM with a
 random classifier and a buy-and-hold strategy.
 
@@ -20,15 +20,17 @@ python -m pip install --upgrade pip
 python -m pip install -e .
 ```
 
-## Data commands
+## Commands
 
 ```powershell
 python -m btc_trend download
 python -m btc_trend prepare
 python -m btc_trend train
+python -m btc_trend evaluate
 ```
 
 `download` saves the frozen BTC-USD daily dataset locally. `prepare` creates
 the chronological train, validation, and test windows. `train` fits the LSTM
-and saves the model and training history. Generated data and artifacts are not
-tracked by Git.
+and saves the model and training history. `evaluate` calculates classification
+and backtest results and saves the detailed predictions and figures. Generated
+data and artifacts are not tracked by Git.

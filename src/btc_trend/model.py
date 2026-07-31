@@ -22,7 +22,6 @@ def build_model(input_shape: tuple[int, int], settings: dict) -> tf.keras.Model:
         [
             tf.keras.Input(shape=input_shape),
             tf.keras.layers.LSTM(settings["lstm_units"]),
-            tf.keras.layers.Dropout(settings["dropout"]),
             tf.keras.layers.Dense(1, activation="sigmoid"),
         ]
     )

@@ -9,6 +9,7 @@ description = "A simple LSTM project for classifying the next-day Bitcoin trend.
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "matplotlib>=3,<4",
     "numpy>=2,<3",
     "pandas>=3,<4",
     "scikit-learn>=1.9,<2",

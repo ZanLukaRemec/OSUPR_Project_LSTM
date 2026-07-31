@@ -4,14 +4,13 @@ start = "2018-01-01"
 end = "2026-07-27"
 interval = "1d"
 features = ["Open", "High", "Low", "Close", "Volume"]
-lookback = 60
+lookback = 30
 target_threshold = 0.001
 train_ratio = 0.70
 validation_ratio = 0.15
 
 [model]
 lstm_units = 64
-dropout = 0.20
 learning_rate = 0.001
 batch_size = 32
 max_epochs = 50

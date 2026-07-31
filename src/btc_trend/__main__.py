@@ -20,6 +20,7 @@ def main() -> None:
     )
     commands.add_parser("prepare", help="Prepare scaled time-series windows.")
     commands.add_parser("train", help="Train the LSTM model.")
+    commands.add_parser("evaluate", help="Evaluate the model on the test set.")
     args = parser.parse_args()
 
     with open("config.toml", "rb") as file:
@@ -29,10 +30,14 @@ def main() -> None:
         download_data(config, args.force)
     elif args.command == "prepare":
         prepare_data(config)
-    else:
+    elif args.command == "train":
         from btc_trend.model import train_model
 
         train_model(config)
+    elif args.command == "evaluate":
+        from btc_trend.evaluation import evaluate_model
+
+        evaluate_model(config)
 
 
 if __name__ == "__main__":

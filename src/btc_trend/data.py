@@ -48,6 +48,7 @@ def make_feature_frame(
     frame = raw[features].pct_change(fill_method=None)
     next_return = raw["Close"].pct_change(fill_method=None).shift(-1)
     frame["target"] = (next_return > threshold).astype(int)
+    frame["next_return"] = next_return
     return frame.iloc[1:-1]
 
 
@@ -81,6 +82,8 @@ def build_dataset(
             ]
         )
         dataset[f"y_{split}"] = frame["target"].iloc[indices].to_numpy()
+        dataset[f"dates_{split}"] = frame.index[indices].to_numpy()
+        dataset[f"returns_{split}"] = frame["next_return"].iloc[indices].to_numpy()
 
     return dataset
 
